@@ -27,7 +27,7 @@ body.dark-mode {
   --glass-card-bg: rgba(20, 29, 49, 0.34);
   --glass-border: rgba(229, 198, 135, 0.32);
   --glass-highlight: inset 0 1px 0 rgba(255, 248, 226, 0.24);
-  --nav-bg: rgba(17, 25, 45, 0.56);
+  --nav-bg: rgba(17, 25, 45, 0.78);
   --btn-bg: linear-gradient(135deg, rgba(244, 232, 220, 0.94), rgba(229, 198, 135, 0.88));
   --btn-hover: linear-gradient(135deg, #FFFDF9, #E5C687);
   --btn-text: #18233B;
@@ -47,7 +47,7 @@ body.light-mode {
   --glass-card-bg: rgba(235, 244, 249, 0.48);
   --glass-border: rgba(248, 252, 255, 0.68);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  --nav-bg: rgba(202, 221, 233, 0.64);
+  --nav-bg: rgba(202, 221, 233, 0.82);
   --btn-bg: linear-gradient(135deg, rgba(36, 86, 122, 0.92), rgba(56, 112, 150, 0.88));
   --btn-hover: linear-gradient(135deg, #2D6F9E, #1D4B6B);
   --btn-text: #F4F9FC;
@@ -82,27 +82,25 @@ body {
   transition: background 0.4s ease;
 }
 
-/* قائمة الأقسام صغيرة ومرتبة تحت بعضها دون تغطية الشاشة أو السحب الجانبي */
+/* شريط التنقل ثابت ومرتب بشكل شبكي صغير لا يغطي الشاشة */
 .navbar {
-  position: relative;
-  z-index: 10;
-  max-width: 1040px;
-  margin: 14px auto 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   background: var(--nav-bg);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  padding: 10px 14px;
-  border-radius: 22px;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  padding: 8px 14px;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  border: 1px solid var(--accent-border);
+  border-bottom: 1px solid var(--accent-border);
   box-shadow: var(--shadow);
 }
 
 .nav-links {
-  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -112,7 +110,7 @@ body {
 .nav-links a {
   color: var(--text-main);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   padding: 6px 12px;
   border-radius: 999px;
@@ -139,7 +137,7 @@ body {
 
 .control-btn {
   font-family: 'Tajawal', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   padding: 6px 12px;
   border-radius: 999px;
@@ -170,11 +168,11 @@ body {
 .hero-section {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 390px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px 20px 24px;
+  padding: 42px 20px 26px;
 }
 
 .hero-content {
@@ -251,7 +249,7 @@ main {
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid var(--accent-border);
   box-shadow: var(--luxury-glow), var(--glass-highlight);
-  scroll-margin-top: 24px;
+  scroll-margin-top: 110px;
 }
 
 h2 {
@@ -307,20 +305,28 @@ h2::after {
   box-shadow: var(--luxury-glow), var(--glass-highlight);
 }
 
-.glass-card img {
+.glass-card img,
+.glass-card video {
   width: 100%;
   aspect-ratio: 4 / 3;
   height: auto;
   object-fit: cover;
   border-radius: 14px;
   border: 1px solid var(--glass-border);
+  display: block;
+}
+
+.glass-card img {
   cursor: zoom-in;
   transition: transform 0.35s ease;
-  display: block;
 }
 
 .glass-card:hover img {
   transform: scale(1.03);
+}
+
+.glass-card video {
+  background: rgba(12, 18, 32, 0.55);
 }
 
 .glass-card p {
@@ -368,40 +374,6 @@ h2::after {
 
 .parent-exp-title {
   margin-top: 40px;
-}
-
-.solo-video-row {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 22px;
-}
-
-.solo-video-card {
-  width: 100%;
-  max-width: 440px;
-}
-
-.triple-video-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  align-items: stretch;
-}
-
-.video-card {
-  width: 100%;
-  min-width: 0;
-}
-
-.video-card video {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  height: auto;
-  object-fit: cover;
-  border-radius: 14px;
-  border: 1px solid var(--accent-border);
-  background: rgba(12, 18, 32, 0.55);
-  display: block;
 }
 
 .luxury-mission-banner {
@@ -480,36 +452,37 @@ h2::after {
   color: var(--accent-soft);
 }
 
-/* تجاوب التابلت والجوال */
-@media (max-width: 900px) {
-  .triple-video-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
+/* تجاوب الجوال: قائمة أقسام شبكية مصغّرة + كروت صور وفيديو شبكية عمودين */
 @media (max-width: 650px) {
   .navbar {
-    margin: 10px 12px 0;
-    padding: 8px 10px;
-    gap: 6px;
-    border-radius: 18px;
-  }
-  .nav-links {
     flex-direction: column;
-    align-items: stretch;
+    padding: 6px 8px;
     gap: 5px;
   }
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
   .nav-links a {
-    font-size: 0.76rem;
-    padding: 6px 10px;
+    font-size: 0.64rem;
+    padding: 4px 4px;
+    border-radius: 8px;
     text-align: center;
-    border-radius: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-controls {
+    gap: 5px;
   }
   .control-btn {
-    font-size: 0.74rem;
-    padding: 6px 10px;
+    font-size: 0.68rem;
+    padding: 4px 10px;
   }
   .glass-section {
+    scroll-margin-top: 95px;
     padding: 24px 12px;
     border-radius: 24px;
   }
@@ -537,8 +510,12 @@ h2::after {
     padding: 10px;
     border-radius: 16px;
   }
-  .glass-card img {
+  .glass-card img,
+  .glass-card video {
     border-radius: 10px;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
   }
   .glass-card p {
     font-size: 0.8rem;
@@ -548,14 +525,6 @@ h2::after {
     margin-top: 12px;
     padding: 8px 12px;
     font-size: 0.76rem;
-  }
-  .solo-video-card {
-    max-width: 100%;
-    width: 100%;
-  }
-  .triple-video-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
   }
   .luxury-mission-link {
     font-size: 0.9rem;
